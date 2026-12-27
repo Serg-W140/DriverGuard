@@ -213,3 +213,4 @@ body.alarm-active .camera-wrapper::after {
   margin-top: 8px;
   width: 100%;
 }
+.btn-danger { background: var(--danger); color: #fff; }

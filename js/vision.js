@@ -18,6 +18,18 @@ function calculateMAR(landmarks) {
   return v / h;
 }
 
+function calculateHeadPitch(landmarks) {
+  const h = LANDMARKS.HEAD;
+  const topY = landmarks[h.GLABELLA].y;
+  const noseY = landmarks[h.NOSE_TIP].y;
+  const bottomY = landmarks[h.CHIN].y;
+
+  const totalHeight = bottomY - topY;
+  if (totalHeight <= 0) return 0.5;
+  return (noseY - topY) / totalHeight;
+}
+
+
 export class VisionDetector {
   constructor() {
     this.landmarker = null;
@@ -54,7 +66,8 @@ export class VisionDetector {
       faceDetected: true,
       landmarks,
       ear: (leftEAR + rightEAR) / 2,
-      mar: calculateMAR(landmarks)
+      mar: calculateMAR(landmarks),
+      headPitch: calculateHeadPitch(landmarks)
     };
   }
 }

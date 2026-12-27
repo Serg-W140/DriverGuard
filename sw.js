@@ -14,7 +14,9 @@ const LOCAL_ASSETS = [
   "./vendor/wasm/vision_wasm_internal.js",
   "./vendor/wasm/vision_wasm_internal.wasm",
   "./vendor/wasm/vision_wasm_nosimd_internal.js",
-  "./vendor/wasm/vision_wasm_nosimd_internal.wasm"
+  "./vendor/wasm/vision_wasm_nosimd_internal.wasm",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

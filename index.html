@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>DriverGuard AI</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,6 +20,7 @@
       <!-- Телеметрия -->
       <div class="ear-meter">
         <div id="ear-text">Глаза: --</div>
+        <div id="head-text">Голова: --</div>
         <div id="mar-text">Рот: -- | Зевков: 0</div>
         <div id="fatigue-text">Сработок сна (15м): 0 / 3</div>
       </div>
@@ -33,10 +36,11 @@
     <div class="controls">
       <div class="control-row-split">
         <div class="control-group half">
-          <label>Режим железа:</label>
+          <label>Режим производительности:</label>
           <select id="profile-select">
-            <option value="HIGH">High (Realme 10 / 30 FPS)</option>
-            <option value="LITE">Lite (Honor 8C / 8 FPS)</option>
+            <option value="LITE">Эконом (8 FPS / 320×240)</option>
+            <option value="MEDIUM" selected>Баланс (12 FPS / 480×360)</option>
+            <option value="HIGH">Максимум (30 FPS / 640×480)</option>
           </select>
         </div>
 
@@ -57,6 +61,12 @@
         <label>Чувствительность глаз (EAR): <span id="ear-val">0.24</span></label>
         <input type="range" id="ear-slider" min="0.15" max="0.35" step="0.01" value="0.24">
       </div>
+
+      <div class="control-group">
+        <label>Порог наклона головы: <span id="head-val">0.70</span></label>
+        <input type="range" id="head-slider" min="0.4" max="0.85" step="0.01" value="0.70">
+      </div>
+
 
       <div class="buttons-row">
         <button id="start-btn" class="btn btn-primary" disabled>▶ Запустить</button>
