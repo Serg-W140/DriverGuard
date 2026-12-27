@@ -8,7 +8,13 @@ const LOCAL_ASSETS = [
   "./js/config.js",
   "./js/audio.js",
   "./js/vision.js",
-  "./js/main.js"
+  "./js/main.js",
+  "./vendor/vision_bundle.mjs",
+  "./vendor/face_landmarker.task",
+  "./vendor/wasm/vision_wasm_internal.js",
+  "./vendor/wasm/vision_wasm_internal.wasm",
+  "./vendor/wasm/vision_wasm_nosimd_internal.js",
+  "./vendor/wasm/vision_wasm_nosimd_internal.wasm"
 ];
 
 self.addEventListener("install", (event) => {

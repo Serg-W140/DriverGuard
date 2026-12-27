@@ -32,16 +32,10 @@ export const LANDMARKS = {
   MOUTH: [61, 291, 13, 14]
 };
 
-const CDN_HOST = ["https://", "cdn.", "jsdelivr.", "net"].join("");
-const PKG_PATH = "/npm/@mediapipe/tasks-vision@0.10.14";
-
-const STORAGE_HOST = ["https://", "storage.", "googleapis.", "com"].join("");
-const MODEL_PATH = "/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
-
 export const MEDIAPIPE_URLS = {
-  MODULE: CDN_HOST + PKG_PATH,
-  WASM: CDN_HOST + PKG_PATH + "/wasm",
-  MODEL: STORAGE_HOST + MODEL_PATH
+  MODULE: "../vendor/vision_bundle.mjs",
+  WASM: "./vendor/wasm",
+  MODEL: "./vendor/face_landmarker.task"
 };
 
 export function loadSettings() {
