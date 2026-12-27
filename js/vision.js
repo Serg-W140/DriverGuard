@@ -1,4 +1,3 @@
-import { FaceLandmarker, FilesetResolver } from "https://jsdelivr.net";
 import { LANDMARKS, MEDIAPIPE_URLS } from "./config.js";
 
 function distance(p1, p2) {
@@ -25,6 +24,9 @@ export class VisionDetector {
   }
 
   async init() {
+    // Динамически подгружаем библиотеку по собранному URL из config.js
+    const { FaceLandmarker, FilesetResolver } = await import(MEDIAPIPE_URLS.MODULE);
+    
     const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_URLS.WASM);
     this.landmarker = await FaceLandmarker.createFromOptions(vision, {
       baseOptions: {
